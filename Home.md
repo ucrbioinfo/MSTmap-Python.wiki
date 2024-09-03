@@ -19,7 +19,7 @@ python
 # Running MSTmap-Python
 import mstmap
 
-mst = mstmap.MSTmap()
+mst = mstmap.PyMSTmap()
 mst.set_default_args()
 mst.set_input_file("example_noargs.txt")
 mst.run(quiet=False)
