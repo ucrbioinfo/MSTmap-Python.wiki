@@ -10,8 +10,8 @@ conda activate mstmap
 pip install mstmap
 
 # Get the example files
-wget https://raw.githubusercontent.com/AmirUCR/MSTmap-Python/master/example_noargs.txt
-wget https://raw.githubusercontent.com/AmirUCR/MSTmap-Python/master/example.txt
+wget https://raw.githubusercontent.com/ucrbioinfo/MSTmap-Python/master/example_noargs.txt
+wget https://raw.githubusercontent.com/ucrbioinfo/MSTmap-Python/master/example.txt
 
 # Open a Python interpreter
 python
