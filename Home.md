@@ -77,7 +77,7 @@ There are two ways to run MSTmap-Python.
     mst.set_default_args("DH")  # First set all args to defaults and specify the population type, either DH or RILd - Outputs to output.txt
     mst.set_objective_function("ML")  # Then overwrite with your own - You cannot overwrite the population type specified above
     # ... your other parameters here
-    mst.set_input_file("my_favorite_example_noargs.txt")  # Your own input file
+    mst.set_input_file("example_noargs.txt")  # Your input file
     mst.run(quiet=False)
     ```
 
