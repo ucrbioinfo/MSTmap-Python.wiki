@@ -10,8 +10,8 @@ conda activate mstmap
 pip install mstmap
 
 # Get the example files
-wget https://raw.githubusercontent.com/ucrbioinfo/MSTmap-Python/master/example_noargs.txt
-wget https://raw.githubusercontent.com/ucrbioinfo/MSTmap-Python/master/example.txt
+wget https://raw.githubusercontent.com/AmirUCR/MSTmap-Python/master/example_noargs.txt
+wget https://raw.githubusercontent.com/AmirUCR/MSTmap-Python/master/example.txt
 
 # Open a Python interpreter
 python
@@ -19,15 +19,21 @@ python
 # Running MSTmap-Python
 import mstmap
 
-mst = mstmap.PyMSTmap()
-mst.set_default_args("DH")
-mst.summary()  # Show pre-set parameters
-mst.set_input_file("example_noargs.txt")
-mst.run(quiet=False)
+mst = mstmap.PyMSTmap()  # Make sure to create an instance
+mst.set_default_args("DH")  # Make sure to set the population type
+mst.set_input_file("example_noargs.txt")  # By default, outputs to output.txt
+mst.run(quiet=False)  # Optionally, turn quiet to True to avoid flooding your terminal 
 ```
 
 # Interpreting the Output
-Using the default arguments, you will find an output.txt generated next to your script. The output file is self-explanatory and easy to understand. It simply lists the markers in each linkage group. The genetic distances between markers are also available from the output file. Please refer to [example_map.txt](https://mstmap.org/example_map_input) for an example.
+Using the default arguments, you will find an `output.txt` generated next to your script. The output file is self-explanatory and easy to understand. It simply lists the markers in each linkage group. The genetic distances between markers are also available from the output file. Please refer to [example_map.txt](https://mstmap.org/example_map_input) for an example.
+
+<img src="https://github.com/user-attachments/assets/b149cfa9-e1d3-4a04-8676-6bcc6cd44d51" width=40% height=40%>
+
+Here's an output from another (private) dataset with 11 linkage groups where the sizes and bins of each LG is shown:
+
+<img src="https://github.com/user-attachments/assets/4c31785c-6d96-42e8-8934-39a4df87f11c" width=40% height=40%>
+
 
 # Extended Functionality
 Other than the output file, you may directly retrieve the results from the Python interface using the steps below after `mst.run()` or `mst.run_from_file(file_path)` has completed its work:
@@ -58,29 +64,46 @@ There are two ways to run MSTmap-Python.
     Running MSTmap from file overwrites all parameters defined in Python, which we address below. This generates an output.txt with your results. You may use `mst.set_output_file(your_path)` before calling `mst.run_from_file(path)` to change the output file.
 
 1. Using a text file input such as [example_noargs.txt](https://github.com/AmirUCR/MSTmap-Python/blob/master/example_noargs.txt) where no parameters are pre-defined. In this case, you may define your own parameters in Python using the functions below:
-    1. `mst.set_population_type(str)`: First, specify the population type to initialize. Specifies the type of mapping population being used. Possible values are DH and RILd, where d is any natural number. For example, RIL6 means a RIL population at generation 6. You should use DH for BC1, DH and Hap.
-    1. `mst.set_population_name(str)`: Gives a name for the mapping population. It can be any string of letters (a-z, A-Z) or digits (0-9).
     1. `mst.set_input_file(file_path)`: Set the relative input file path which must include columns for each locus and rows for each marker.
     1. `mst.set_output_file(file_path)`: Set the relative output file path.
-    1. `mst.set_distance_function(str)`: Specifies the distance function to be used. Possible choices are kosambi and haldane, which refers to the commonly used Kosambi's and Haldane's distance functions respectively.
+    1. `mst.set_population_type(str)`: Specifies the type of mapping population being used. Possible values are DH and RILd, where d is any natural number. For example, RIL6 means a RIL population at generation 6. You should use DH for BC1, DH and Hap.
+    1. `mst.set_population_name(str)`: Gives a name for the mapping population. It can be any string of letters (a-z, A-Z) or digits (0-9).
+    1. `mst.set_distance_function(str)`: Specifies the distance function to be used. Possible choices are kosambi and haldane, which refers to the commonly used Kosambi and Haldane's distance functions respectively.
     1. `mst.set_cut_off_p_value(float)`: Specifies the threshold to be used for clustering the markers into LGs. A reasonable choice of p_value is 0.000001. Alternatively, the user can turn off this feature by setting this parameter to any number larger than 1. If the user does so, our software tool assumes that all markers belong to one single linkage group.
     1. `mst.set_no_map_dist(float)` and `mst.set_no_map_size(int)`: `set_no_map_dist` and `set_no_map_size` together allow one to detect bad markers. In high density genetic linkage mapping, bad markers appear to be isolated from others. MSTmap will detect isolated marker groups and will place them in seperate LGs. An isolated marker group is a small set of markers of size less than or equal to `set_no_map_size` and is more than `set_no_map_dist` away from the rest of the markers. A reasonable choice for `set_no_map_size` is 1 or 2. To disable this feature, simply set `set_no_map_size` to 0. For example, if `mst.set_no_map_dist(15)` and `mst.set_no_map_size(2)`, then any group whose size is less than 2 and is 15 centimorgans away from the rest of the markers will be placed in a linkage group by themselves.
-    1. `mst.set_missing_threshold(float)`: Occasionally there are markers with excessive number of missing observations. Those markers can be eliminated by settting `set_missing_threshold` to a proper value. For example, if `mst.set_missing_threshold(0.25)`, then any marker with more than 25% missing observations will be removed completely without being mapped.
-    1. `mst.set_estimation_before_clustering(bool)`: Is a boolean flag which can be set to _**True**_ or _**False**_. If this is set to True, then our software tool will try to estimate missing data before clustering the markers into linkage groups.
-    1. `mst.set_detect_bad_data(bool)`: Is a boolean flag which can be set to _**True**_ or _**False**_. If this is set to True, then our software tool will try to detect bad data during the map construction process. Those suspicious genotype data will be printed to the console for user inspection. The error detection feature can be turned off by setting this parameter to False.
+    1. `mst.set_missing_threshold(float)`: Occasionally there are markers with excessive number of missing observations. Those markers can be eliminated by setting `set_missing_threshold` to a proper value. For example, if `mst.set_missing_threshold(0.25)`, then any marker with more than 25% missing observations will be removed completely without being mapped.
+    1. `mst.set_estimation_before_clustering(str)`: Is a binary _**string**_ flag which can be set to _**yes**_ or _**no**_. If this is set to yes, then our software tool will try to estimate missing data before clustering the markers into linkage groups.
+    1. `mst.set_detect_bad_data(str)`: Is a binary **_string_** flag which can be set to _**yes**_ or _**no**_. If this is set to yes, then our software tool will try to detect bad data during the map construction process. Those suspicious genotype data will be printed to the console for user inspection. The error detection feature can be turned off by setting this parameter to no.
     1. `mst.set_objective_function(str)`: Specifies the objective function to be used. Possible choices are COUNT and ML. COUNT refers to the commonly used sum of recombination events objective function and ML refers to the commonly used maximum likelihood objective function.
+    1. `mst.set_number_of_loci(int)`: Specifies the total number of markers in the data set.
+    1. `mst.set_number_of_individual(int)`: Specifies the total number of mapping lines in the data set.
+    1. `mst.summary()`: Show the default settings before proceeding with run
 
     In the case where you would like to specify only a subset of these parameters and set the rest to their defaults, simply follow the example below:
     ```
     import mstmap
 
     mst = mstmap.PyMSTmap()
-    mst.set_default_args("DH")  # First set all args to defaults and specify the population type, either DH or RILd - Outputs to output.txt
-    mst.set_objective_function("ML")  # Then overwrite with your own - You cannot overwrite the population type specified above
+    mst.set_default_args("DH")  # First set all args to defaults and specify the population type - Outputs to output.txt
+    mst.set_objective_function("ML")  # Then overwrite with your own
     # ... your other parameters here
-    mst.summary()  # Show set parameters
-    mst.set_input_file("example_noargs.txt")  # Your input file
+    mst.set_input_file("my_favorite_example.txt")
     mst.run(quiet=False)
     ```
+Here are the default settings for reference:
+```
+Population type: DH
+Population name: LG
+Distance function: kosambi
+Cutoff p-value: 2
+No. mapping distance threshold (cM): 15
+No. mapping size threshold: 0
+Missing threshold: 1
+Estimation before clustering: no
+Detect bad data: yes
+Objective function: COUNT
+Input file: example.txt
+Output file: output.txt
+```
 
 Do not hesitate to create a GitHub issue or contact us via [email](mailto:stelo@cs.ucr.edu).
