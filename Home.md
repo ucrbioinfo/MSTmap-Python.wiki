@@ -49,7 +49,7 @@ Other than the output file, you may directly retrieve the results from the Pytho
     1. `mst.get_lg_cost_by_index(idx)`: Returns the cost after initialization of a linkage group.
     1. `mst.get_lg_name_by_index(idx)`: Simply returns the index.
     1. `mst.display_lg_by_index(idx)`: Prints out all of the above information for a linkage group.
-    1. `mst.draw_linkage_map()`: Outputs a PDF file with your linkage maps drawn.
+    1. `mst.draw_linkage_map(name="linkage_map.pdf")`: Outputs a PDF file with your linkage maps drawn.
 
 # Setting Your Own Parameters in Python
 There are two ways to run MSTmap-Python.
